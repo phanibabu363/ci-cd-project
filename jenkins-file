@@ -17,4 +17,11 @@ pipeline {
                 sh 'test -f index.html && test -f style.css && test -f script.js'
             }
         }
+
+        stage('Build Docker image') {
+            steps {
+                sh 'docker build -t ci-cd-project:latest .'
+            }
+        }
     }
+}
